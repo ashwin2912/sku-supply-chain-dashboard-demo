@@ -1,0 +1,52 @@
+project_id = "frmkrbjdreaghhkkffrz"
+
+[functions.send-status-email]
+verify_jwt = false
+
+[functions.download-supplier-documents]
+verify_jwt = false
+
+[functions.send-supplier-notification]
+verify_jwt = false
+
+[functions.send-staff-invitation]
+verify_jwt = true
+
+[functions.delete-staff-member]
+verify_jwt = true
+
+[functions.shopify-webhook]
+verify_jwt = false
+
+[functions.update-shopify-tracking]
+verify_jwt = true
+
+[functions.shopify-oauth-init]
+verify_jwt = false
+
+[functions.shopify-oauth-callback]
+verify_jwt = false
+
+[functions.verify-shopify-store]
+verify_jwt = true
+
+[functions.fetch-shopify-fulfillments]
+verify_jwt = true
+
+[functions.send-warehouse-invitation]
+verify_jwt = true
+
+[functions.send-shipment-received-notification]
+verify_jwt = false
+
+[functions.fetch-shopify-historical-orders]
+verify_jwt = true
+
+[functions.orbit-onboarding-submit]
+verify_jwt = false
+
+[functions.orbit-dashboard]
+
+[functions.orbit-health-check]
+verify_jwt = false
+

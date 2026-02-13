@@ -1,0 +1,48 @@
+-- -- Create admin user with credentials admin@example.com and password bulkmagic
+-- -- First, insert the user
+-- INSERT INTO auth.users (
+--   instance_id,
+--   id,
+--   aud,
+--   role,
+--   email,
+--   encrypted_password,
+--   email_confirmed_at,
+--   created_at,
+--   updated_at,
+--   confirmation_token,
+--   email_change,
+--   email_change_token_new,
+--   recovery_token
+-- ) VALUES (
+--   '00000000-0000-0000-0000-000000000000',
+--   gen_random_uuid(),
+--   'authenticated',
+--   'authenticated', 
+--   'admin@example.com',
+--   crypt('bulkmagic', gen_salt('bf')),
+--   now(),
+--   now(),
+--   now(),
+--   '',
+--   '',
+--   '',
+--   ''
+-- );
+
+-- -- Insert identity for the admin user with proper provider_id
+-- INSERT INTO auth.identities (
+--   provider_id,
+--   user_id,
+--   identity_data,
+--   provider,
+--   created_at,
+--   updated_at
+-- ) VALUES (
+--   'admin@example.com',
+--   (SELECT id FROM auth.users WHERE email = 'admin@example.com'),
+--   format('{"sub":"%s","email":"%s"}', (SELECT id FROM auth.users WHERE email = 'admin@example.com'), 'admin@example.com')::jsonb,
+--   'email',
+--   now(),
+--   now()
+-- );
